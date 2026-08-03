@@ -1,0 +1,32 @@
+<!-- Self-contained floating chat bubble — paste before </body> on any page.
+     Replace YOUR_APP_ID with your Backprompter App ID.
+     (Prefer widget/backprompter-widget.js if you can host a JS file.) -->
+<button id="bpChatBtn" aria-label="Open chat" style="
+  position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px;
+  display: flex; align-items: center; justify-content: center;
+  border: none; border-radius: 50%; background: #2563eb; color: #fff;
+  font-size: 24px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.15);
+  z-index: 9999;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" width="34" height="26" aria-hidden="true"><line x1="64" y1="26" x2="82" y2="8"/><rect x="9" y="45" width="11" height="22" rx="4.5"/><rect x="80" y="45" width="11" height="22" rx="4.5"/><rect x="20" y="26" width="60" height="58" rx="9"/><path d="M45 84 v8 h10 v-8"/><circle cx="38" cy="50" r="5.5" fill="currentColor" stroke="none"/><circle cx="62" cy="50" r="5.5" fill="currentColor" stroke="none"/><line x1="41" y1="68" x2="59" y2="68"/><g transform="translate(110,53)"><line x1="0" y1="-13" x2="0" y2="13"/><line x1="-11.3" y1="-6.5" x2="11.3" y2="6.5"/><line x1="-11.3" y1="6.5" x2="11.3" y2="-6.5"/></g></svg></button>
+
+<div id="bpChatWindow" style="
+  position: fixed; bottom: 90px; right: 20px; width: 480px; max-width: calc(100vw - 40px);
+  height: 780px; max-height: calc(100vh - 120px); display: none;
+  background: #fff; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 5px 24px rgba(0,0,0,.2); z-index: 9999;">
+  <iframe src="https://bptr-chat.web.app/#/YOUR_APP_ID"
+    style="width:100%; height:100%; border:none;" title="Docs assistant"></iframe>
+</div>
+
+<script>
+  (function () {
+    var btn = document.getElementById('bpChatBtn');
+    var win = document.getElementById('bpChatWindow');
+    var logoHtml = btn.innerHTML;
+    btn.addEventListener('click', function () {
+      var open = win.style.display !== 'flex';
+      win.style.display = open ? 'flex' : 'none';
+      if (open) { btn.textContent = '\u2715'; } else { btn.innerHTML = logoHtml; }
+      btn.setAttribute('aria-label', open ? 'Close chat' : 'Open chat');
+    });
+  })();
+</script>
